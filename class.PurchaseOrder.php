@@ -270,7 +270,7 @@ class PurchaseOrder extends DB_Table {
     function create_supplier_delivery($data) {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Supplier deliveries are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Supplier deliveries are now managed in aiku, not in Aurora'));
 
             return false;
         }
@@ -1539,25 +1539,21 @@ class PurchaseOrder extends DB_Table {
 
 
     function is_closed_in_aurora() {
-        if ($this->data['Purchase Order Type'] == 'Production') {
-            return false;
-        }
-
-        if ($this->data['Purchase Order Parent'] == 'Supplier') {
-            $stmt = $this->db->prepare('SELECT count(*) AS num FROM `Supplier Production Dimension` WHERE `Supplier Production Supplier Key`=?');
-            $stmt->execute(array($this->data['Purchase Order Parent Key']));
-            if ($row = $stmt->fetch() and $row['num'] > 0) {
-                return false;
-            }
-        }
-
         return true;
+    }
+
+    function closed_in_aurora_message($default) {
+        if ($this->data['Purchase Order Type'] == 'Production') {
+            return _('Not recorded: since 13 Nov 2026 job orders and production are made in aiku only. Do it in aiku');
+        }
+
+        return $default;
     }
 
     function update_item($data) {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Purchase orders are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Purchase orders are now managed in aiku, not in Aurora'));
 
             return false;
         }
@@ -1579,7 +1575,7 @@ class PurchaseOrder extends DB_Table {
     function update_item_quantity($data): array {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Purchase orders are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Purchase orders are now managed in aiku, not in Aurora'));
 
             return array();
         }
@@ -1901,6 +1897,13 @@ class PurchaseOrder extends DB_Table {
     }
 
     function update_purchase_order_transaction($item_key, $state, $qty) {
+        if ($this->is_closed_in_aurora()) {
+            $this->error = true;
+            $this->msg   = $this->closed_in_aurora_message(_('Purchase orders are now managed in aiku, not in Aurora'));
+
+            return false;
+        }
+
 
         $old_state_index = $this->get('State Index');
         switch ($state) {
@@ -2072,7 +2075,7 @@ class PurchaseOrder extends DB_Table {
     function update_purchase_order_item_state(int $purchase_order_transaction_fact_key, bool $update_part_next_deliveries_data = true) {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Purchase orders are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Purchase orders are now managed in aiku, not in Aurora'));
 
             return false;
         }
@@ -2290,7 +2293,7 @@ class PurchaseOrder extends DB_Table {
     function delete() {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Purchase orders are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Purchase orders are now managed in aiku, not in Aurora'));
 
             return false;
         }
@@ -2474,7 +2477,7 @@ class PurchaseOrder extends DB_Table {
     function update_field_switcher($field, $value, $options = '', $metadata = '') {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Purchase orders are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Purchase orders are now managed in aiku, not in Aurora'));
 
             return false;
         }

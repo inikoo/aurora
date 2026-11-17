@@ -35,6 +35,11 @@ if (!isset($_REQUEST['tipo'])) {
 
 $tipo = $_REQUEST['tipo'];
 
+if (!in_array($tipo, array('get_input_delivery_note_packing_all_locations', 'get_picked_offline_input_all_locations'))) {
+    echo json_encode(array('state' => 400, 'msg' => _('Orders are now processed in aiku, not in Aurora')));
+    exit;
+}
+
 
 switch ($tipo) {
     case 'update_delivery_note_picking_locations':
@@ -557,7 +562,7 @@ function cancel_purchase_order_submitted_item($data, $db)
          */
         $purchase_order = get_object('Purchase_Order', $row['Purchase Order Key']);
         if ($purchase_order->id and $purchase_order->is_closed_in_aurora()) {
-            echo json_encode(array('state' => 400, 'msg' => _('Purchase orders are now managed in aiku, not in Aurora')));
+            echo json_encode(array('state' => 400, 'msg' => $purchase_order->closed_in_aurora_message(_('Purchase orders are now managed in aiku, not in Aurora'))));
             exit;
         }
         if ($purchase_order->id) {

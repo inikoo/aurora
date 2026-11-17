@@ -26,9 +26,9 @@ class SubjectSupplier extends Subject {
             return false;
         }
 
-        if (in_array(DNS_ACCOUNT_CODE, array('AW', 'AROMA')) and ($this->table_name == 'Supplier Production' or ($this->data['Supplier Purchase Order Type'] ?? '') == 'Production')) {
+        if (($this->table_name == 'Supplier Production' or ($this->data['Supplier Purchase Order Type'] ?? '') == 'Production')) {
             $this->error = true;
-            $this->msg   = _('Job orders are now made in aiku, not in Aurora');
+            $this->msg   = _('Not recorded: since 13 Nov 2026 job orders and production are made in aiku only. Do it in aiku');
 
             return false;
         }

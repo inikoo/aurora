@@ -799,7 +799,7 @@ class SupplierDelivery extends DB_Table {
     function update_field_switcher($field, $value, $options = '', $metadata = '') {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Supplier deliveries are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Supplier deliveries are now managed in aiku, not in Aurora'));
 
             return false;
         }
@@ -896,19 +896,15 @@ class SupplierDelivery extends DB_Table {
     }
 
     function is_closed_in_aurora() {
-        if ($this->data['Supplier Delivery Type'] == 'Production') {
-            return false;
-        }
-
-        if ($this->data['Supplier Delivery Parent'] == 'Supplier') {
-            $stmt = $this->db->prepare('SELECT count(*) AS num FROM `Supplier Production Dimension` WHERE `Supplier Production Supplier Key`=?');
-            $stmt->execute(array($this->data['Supplier Delivery Parent Key']));
-            if ($row = $stmt->fetch() and $row['num'] > 0) {
-                return false;
-            }
-        }
-
         return true;
+    }
+
+    function closed_in_aurora_message($default) {
+        if ($this->data['Supplier Delivery Type'] == 'Production') {
+            return _('Not recorded: since 13 Nov 2026 job orders and production are made in aiku only. Do it in aiku');
+        }
+
+        return $default;
     }
 
     function update_state($value, $options = '', $metadata = array()) {
@@ -1550,7 +1546,7 @@ class SupplierDelivery extends DB_Table {
     function update_item($data) {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Supplier deliveries are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Supplier deliveries are now managed in aiku, not in Aurora'));
 
             return false;
         }
@@ -1577,7 +1573,7 @@ class SupplierDelivery extends DB_Table {
     function update_item_delivery_checked_units($data) {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Supplier deliveries are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Supplier deliveries are now managed in aiku, not in Aurora'));
 
             return false;
         }
@@ -1988,7 +1984,7 @@ class SupplierDelivery extends DB_Table {
     function update_item_delivery_placed_skos($data) {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Supplier deliveries are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Supplier deliveries are now managed in aiku, not in Aurora'));
 
             return false;
         }
@@ -2285,7 +2281,7 @@ class SupplierDelivery extends DB_Table {
     function delete() {
         if ($this->is_closed_in_aurora()) {
             $this->error = true;
-            $this->msg   = _('Supplier deliveries are now managed in aiku, not in Aurora');
+            $this->msg   = $this->closed_in_aurora_message(_('Supplier deliveries are now managed in aiku, not in Aurora'));
 
             return false;
         }

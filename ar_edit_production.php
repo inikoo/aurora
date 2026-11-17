@@ -24,6 +24,10 @@ if (!isset($_REQUEST['tipo'])) {
 
 $tipo = $_REQUEST['tipo'];
 
+$closed_msg = _('Not recorded: since 13 Nov 2026 job orders and production are made in aiku only. Do it in aiku');
+echo json_encode(array('state' => 400, 'msg' => $closed_msg, 'resp' => $closed_msg));
+exit;
+
 switch ($tipo) {
 
 

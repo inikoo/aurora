@@ -130,6 +130,11 @@ function save_job_order_backward_action(element) {
 
 function post_production_job_order_state_change(data,element) {
 
+    if (data.state != 200) {
+        swal({title: data.msg})
+        return
+    }
+
 
     if(data.transaction_data!= undefined){
         const tr=$(element).closest('tr')
@@ -205,6 +210,11 @@ function post_select_dropdown_operator_handler(type, element) {
 
 
     $.getJSON(request, function (data) {
+
+        if (data.state != 200) {
+            swal({title: data.msg})
+            return
+        }
 
         if (data.state == 200) {
 

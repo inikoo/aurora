@@ -578,11 +578,12 @@ function get_object($object_name, $key, $load_other_data = false) {
 
 function exit_if_catalogue_is_edited_in_aiku($object_name, $operation = '')
 {
-    if (in_array(strtolower($object_name), array('part', 'product', 'barcode')) and !in_array($operation, array('set_up_raw_material', 'reindex', 'clean_cache'))) {
+    $object_name = str_replace('_', ' ', strtolower($object_name));
+    if (in_array($object_name, array('part', 'product', 'barcode', 'supplier part', 'production part', 'raw material', 'location')) and !in_array($operation, array('reindex', 'clean_cache'))) {
         echo json_encode(
             array(
                 'state' => 400,
-                'msg'   => _('Products, parts and barcodes are now edited in aiku')
+                'msg'   => _('Products, parts, barcodes, supplier parts, raw materials and locations are now edited in aiku')
             )
         );
         exit;

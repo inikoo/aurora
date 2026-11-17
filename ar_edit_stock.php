@@ -28,6 +28,11 @@ if (!isset($_REQUEST['tipo'])) {
 
 $tipo = $_REQUEST['tipo'];
 
+if (!in_array($tipo, array('get_part_locations_html', 'itf_cost'))) {
+    echo json_encode(array('state' => 400, 'msg' => _('Stock and locations are now managed in aiku, not in Aurora')));
+    exit;
+}
+
 switch ($tipo) {
 
     case 'move_all_parts_from_location':
