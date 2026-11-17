@@ -1262,6 +1262,7 @@ function get_view($db, $smarty, $user, $account, $modules, $redis) {
 <div style="background-color: #d00000;color: whitesmoke;padding: 20px">
 <h1>This data is out of date</h1>
 <p>Aurora is no longer updated. Everything is now managed in <a style="color: white;text-decoration: underline" href="https://app.aiku.io">aiku</a> (same username and password). What you see here may be wrong or old: please check it in aiku.</p>
+<p><b>Aurora will stop existing on 31 December 2026.</b> Please move everything you need to aiku before then.</p>
 </div>'.$response['tab'];
 
     if ($old_web_location != (isset($state['module']) ? $state['module'] : '').'|'.(isset($state['section']) ? $state['section'] : '')) {
