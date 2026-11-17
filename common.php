@@ -110,8 +110,26 @@ $user = get_object('User', $_SESSION['user_key']);
 
 if ($user->id) {
 
+    // TEMPORARY (17 Nov 2026): who opens what in Aurora, to decide what to lock. Remove after a few days.
+    try {
+        $redis->lPush('_AUREQLOG', gmdate('Y-m-d H:i:s').'|'.$account->get('Code').'|'.$user->id.'|'.$user->get('User Handle').'|'.$_SERVER['REQUEST_METHOD'].'|'.basename($_SERVER['SCRIPT_NAME']).'|'.($_REQUEST['tipo'] ?? '').'|'.($_REQUEST['module'] ?? ''));
+        $redis->lTrim('_AUREQLOG', 0, 199999);
+    } catch (Throwable $e) {
+    }
+
     if($user->get('User Active')=='No'  ){
         exit();
+    }
+
+    if (in_array(DNS_ACCOUNT_CODE, array('AROMA', 'AW')) and $user->get('User Handle') != 'raul' and !in_array(basename($_SERVER['SCRIPT_NAME']), array('login.php', 'logout.php'))) {
+        $closed_message = 'Service temporarily unavailable. Please try again later.';
+        http_response_code(503);
+        if (strpos(basename($_SERVER['SCRIPT_NAME']), 'ar_') === 0) {
+            echo json_encode(array('state' => 400, 'msg' => $closed_message));
+        } else {
+            echo '<!DOCTYPE html><meta charset="utf-8"><title>503 Service Unavailable</title><body style="font-family:sans-serif;max-width:32em;margin:15vh auto;padding:0 1em"><h2>Service temporarily unavailable</h2><p>Please try again later.</p></body>';
+        }
+        exit;
     }
 
 
