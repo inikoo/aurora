@@ -114,10 +114,6 @@ if ($user->id) {
         exit();
     }
 
-    if ($user->get('User Handle') != 'raul') {
-        usleep(random_int(750000, 4000000));
-    }
-
 
     $locale = $user->get('User Preferred Locale');
 
